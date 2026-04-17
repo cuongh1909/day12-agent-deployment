@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: my-production-agent
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AGENT_API_KEY
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: MONTHLY_BUDGET_USD
+        value: "10.0"
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: my-production-agent-redis
+          property: connectionString
+
+  - type: redis
+    name: my-production-agent-redis
+    plan: free
+    maxmemoryPolicy: noeviction
